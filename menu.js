@@ -1,6 +1,6 @@
 // Menu page: XP bar, badge, and "visited" marks
 
-const menuPages = ["how-it-works.html", "members.html", "achievements.html"];
+const menuPages = ["how-it-works.html", "members.html", "play.html"];
 
 // Read which pages the visitor has opened (saved by nav.js in localStorage)
 let visited = [];

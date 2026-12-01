@@ -1,7 +1,7 @@
 // Back / Menu / Forward buttons for the pages after the start page
 
 // The order of the pages. Add new pages to this list.
-const pages = ["menu.html", "how-it-works.html", "members.html", "achievements.html"];
+const pages = ["menu.html", "how-it-works.html", "members.html", "play.html"];
 
 // Find which page we are on now
 // Find the file name of this page. This also works when the web host hides ".html"
@@ -17,7 +17,7 @@ const current = getPageName();
 const index = pages.indexOf(current);
 
 // Remember that the visitor opened this page (the menu page uses it for the XP bar)
-const lessonPages = ["how-it-works.html", "members.html", "achievements.html"];
+const lessonPages = ["how-it-works.html", "members.html", "play.html"];
 if (lessonPages.includes(current)) {
   try {
     const visited = JSON.parse(localStorage.getItem("plaveVisited") || "[]");

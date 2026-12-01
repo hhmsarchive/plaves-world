@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLAVE World - 놀이터</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
+  <!-- Korean pixel font (if it does not load, a normal Korean font is used) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="scroll-page">
+
+  <!-- Same night sky as the other pages -->
+  <canvas id="sky"></canvas>
+
+  <main class="page-screen">
+    <h1 class="page-title">놀이터</h1>
+    <p class="page-sub">퀴즈, 카드 뽑기, 케미 라인, 플리 사전으로 플레이브와 놀아 보세요.</p>
+
+    <!-- Tabs -->
+    <div class="play-tabs" role="tablist">
+      <button type="button" class="play-tab" role="tab" data-tab="quiz" aria-selected="true">퀴즈</button>
+      <button type="button" class="play-tab" role="tab" data-tab="cards" aria-selected="false">카드 뽑기</button>
+      <button type="button" class="play-tab" role="tab" data-tab="lines" aria-selected="false">케미 라인</button>
+      <button type="button" class="play-tab" role="tab" data-tab="words" aria-selected="false">플리 사전</button>
+    </div>
+
+    <!-- 1) Quiz -->
+    <section class="play-panel" id="panel-quiz" role="tabpanel">
+      <h2>나와 닮은 멤버는?</h2>
+      <div id="quizBox"></div>
+      <p class="play-note">재미로 하는 퀴즈예요. 멤버들의 MBTI는 나무위키 기준이고 바뀔 수 있어요.</p>
+    </section>
+
+    <!-- 2) Card draw -->
+    <section class="play-panel" id="panel-cards" role="tabpanel" hidden>
+      <h2>카드 뽑기</h2>
+      <p class="play-note">버튼을 눌러 플레이브 이야기 카드를 뽑아 보세요. 모두 모을 수 있을까요?</p>
+      <div class="draw-stage">
+        <div class="draw-card" id="drawCard">
+          <div class="draw-face draw-back">?</div>
+          <div class="draw-face draw-front"><span class="draw-who" id="drawWho"></span><p id="drawText"></p></div>
+        </div>
+      </div>
+      <button type="button" class="play-btn" id="drawBtn">카드 뽑기</button>
+      <p class="play-status" id="cardMsg" role="status"></p>
+      <p class="cards-progress" id="cardProgress"></p>
+      <div class="meter"><div class="meter-fill" id="cardFill"></div></div>
+      <div class="card-grid" id="cardGrid"></div>
+      <button type="button" class="play-btn small" id="cardReset">처음부터 다시</button>
+    </section>
+
+    <!-- 3) Chemistry lines -->
+    <section class="play-panel" id="panel-lines" role="tabpanel" hidden>
+      <h2>케미 라인</h2>
+      <p class="play-note">멤버 사진이나 선을 눌러 보세요. 두 멤버의 조합 이름이 나와요.</p>
+      <div class="web" id="web">
+        <svg class="web-lines" id="webLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="web-info" id="webInfo" role="status">
+        <p>사진이나 선을 눌러 보세요.</p>
+      </div>
+      <p class="play-label">두 명 조합</p>
+      <div class="chips" id="pairChips"></div>
+      <p class="play-label">세 명 조합과 밤라인</p>
+      <div class="chips" id="trioChips"></div>
+      <p class="play-note">★ = 멤버들이 직접 만들었거나 공식적으로 말한 이름 (나무위키 표시)</p>
+    </section>
+
+    <!-- 4) Dictionary -->
+    <section class="play-panel" id="panel-words" role="tabpanel" hidden>
+      <h2>플리 사전</h2>
+      <input type="search" class="word-search" id="wordSearch" placeholder="단어를 찾아보세요" aria-label="단어 검색">
+      <div class="chips" id="wordCats"></div>
+      <p class="play-note" id="wordCount"></p>
+      <div class="word-list" id="wordList"></div>
+    </section>
+
+    <p class="credit">
+      출처:
+      <a href="https://namu.wiki/w/PLAVE/%EB%A9%A4%EB%B2%84%20%EA%B0%84%20%EC%BC%80%EB%AF%B8" target="_blank" rel="noopener">나무위키 PLAVE/멤버 간 케미</a>,
+      <a href="https://namu.wiki/w/PLLI" target="_blank" rel="noopener">나무위키 PLLI</a> 및 멤버별 문서 (CC BY-NC-SA 2.0 KR),
+      <a href="https://x.com/plave_official/status/1670718089951076353" target="_blank" rel="noopener">PLAVE 공식 X</a>,
+      <a href="https://ko.wikipedia.org/wiki/%ED%94%8C%EB%A0%88%EC%9D%B4%EB%B8%8C" target="_blank" rel="noopener">위키백과</a>.
+      내용은 짧게 다시 썼습니다. 사진: &copy; VLAST.
+    </p>
+  </main>
+
+  <script src="debug.js"></script>
+  <script src="stars.js"></script>
+  <script src="sound.js"></script>
+  <script src="nav.js"></script>
+  <script src="play-data.js"></script>
+  <script src="play-logic.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

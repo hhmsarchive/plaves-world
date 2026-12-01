@@ -21,21 +21,61 @@
 
   <main class="page-screen">
     <h1 class="page-title">버추얼 그룹은 어떻게 작동할까?</h1>
-    <p class="page-sub">실제 퍼포머에서 화면까지. 상자를 클릭하거나 아래로 스크롤하세요.</p>
+    <p class="page-sub">그림 속 번호를 눌러 보세요. 퍼포머에서 LED 화면까지 따라가 볼 수 있어요.</p>
 
-    <!-- Short overview: click a box to jump to its step -->
-    <section class="flow">
-      <a class="flow-item" href="#step1">01<span>퍼포머</span></a>
-      <span class="flow-arrow">&gt;</span>
-      <a class="flow-item" href="#step2">02<span>모션 캡처</span></a>
-      <span class="flow-arrow">&gt;</span>
-      <a class="flow-item" href="#step3">03<span>언리얼 엔진</span></a>
-      <span class="flow-arrow">&gt;</span>
-      <a class="flow-item" href="#step5">05<span>라이브 화면</span></a>
+    <!-- Clickable stage. Each numbered button opens a popup.
+         To add a YouTube video to a popup, fill data-youtube (link or video ID), data-start and data-end (seconds or m:ss).
+         To add a video or GIF file instead, put it in images/how/ and name it like the data-key
+         (how-performer, how-mocap, how-unreal, how-slate, how-led; .mp4 .webm .gif .jpg .png .webp). -->
+    <section class="stage-wrap">
+      <div class="stage" id="stage">
+        <img src="images/stage.png" alt="무대 그림: 모션 캡처 슈트를 입은 퍼포머, 컴퓨터, 태블릿, LED 화면, 관객">
+      <button type="button" class="hs" data-key="performer" style="left:14.6%;top:29.6%"
+        data-title="다섯 멤버는 실제 사람이 연기해요. 라이브로 노래하고, 춤추고, 이야기해요. 퍼포머가 누구인지는 공개되지 않아요."
+        data-text="1. 실제 퍼포머"
+        data-youtube="" data-start="" data-end="" data-credit=""
+        aria-label="1번 퍼포머">1<span class="hs-label">퍼포머</span></button>
+      <button type="button" class="hs" data-key="mocap" style="left:14.6%;top:44.4%"
+        data-title="센서가 달린 슈트가 몸짓, 고개의 기울임, 춤 동작을 기록해요. 표정도 캐릭터의 표정이 돼요."
+        data-text="2. 모션 캡처"
+        data-youtube="" data-start="" data-end="" data-credit=""
+        aria-label="2번 모션 캡처">2<span class="hs-label">모션 캡처</span></button>
+      <button type="button" class="hs" data-key="unreal" style="left:40.6%;top:46.3%"
+        data-title="움직임이 실시간 3D 엔진(언리얼 엔진)으로 전달돼요. 웹툰 스타일 캐릭터가 바로 따라 움직이고, 옷과 머리카락도 실시간으로 움직여요."
+        data-text="3. 언리얼 엔진"
+        data-youtube="" data-start="" data-end="" data-credit=""
+        aria-label="3번 언리얼 엔진">3<span class="hs-label">언리얼 엔진</span></button>
+      <button type="button" class="hs" data-key="slate" style="left:55.7%;top:60.2%"
+        data-title="VLAST가 만든 시스템이에요. 모션 캡처, 오디오, 엔진 녹화를 하나로 연결해서, 영상과 라이브가 같은 과정으로 만들어져요."
+        data-text="4. 버추얼 슬레이트"
+        data-youtube="" data-start="" data-end="" data-credit=""
+        aria-label="4번 버추얼 슬레이트">4<span class="hs-label">버추얼 슬레이트</span></button>
+      <button type="button" class="hs" data-key="led" style="left:90.6%;top:18.5%"
+        data-title="팬들은 라이브 방송과 영상에서 캐릭터를 만나요. 콘서트에서는 멤버들이 무대에서 라이브로 공연하고, 거대한 LED 화면에 나타나요."
+        data-text="5. 화면 속으로"
+        data-youtube="" data-start="" data-end="" data-credit=""
+        aria-label="5번 LED 화면">5<span class="hs-label">LED 화면</span></button>
+      </div>
+      <p class="stage-progress" id="stageProgress">번호를 눌러 보세요. (0 / 5)</p>
     </section>
 
-    <!-- Story steps (they appear while you scroll) -->
-    <section class="timeline">
+    <!-- Try it yourself: a small motion capture demo (drag the bright dots) -->
+    <section class="demo">
+      <h2>직접 해 보기: 모션 캡처</h2>
+      <canvas id="demoCanvas" role="img" aria-label="왼쪽 퍼포머의 머리와 두 손을 끌면 오른쪽 캐릭터가 같은 동작을 따라 하는 그림"></canvas>
+      <div class="demo-labels"><span>퍼포머 (센서가 있는 슈트)</span><span>캐릭터</span></div>
+      <p class="demo-help">퍼포머의 밝은 점(머리와 두 손)을 끌어 보세요. 캐릭터가 같은 동작을 따라 해요.</p>
+      <div class="demo-buttons">
+        <button type="button" class="demo-btn" id="demoWave">손 흔들기</button>
+        <button type="button" class="demo-btn" id="demoCheer">만세</button>
+        <button type="button" class="demo-btn" id="demoReset">처음 자세</button>
+      </div>
+    </section>
+
+    <!-- Full explanation (closed at first, so the page is not full of text) -->
+    <details class="more" id="more">
+      <summary>자세히 읽기 (전체 설명)</summary>
+      <section class="timeline">
 
       <article class="t-step" id="step1">
         <div class="t-num">01</div>
@@ -77,15 +117,8 @@
         </div>
       </article>
 
-      <article class="t-step" id="step6">
-        <div class="t-num">06</div>
-        <div class="t-body">
-          <h2>세계관 이야기</h2>
-          <p>이야기 속에서 멤버들은 &quot;카엘룸&quot;이라는 가상 우주에서 온, 잊힌 웹툰 캐릭터입니다. 이들은 &quot;아스테룸&quot;이라는 중간 세계를 통해 지구의 팬들을 만납니다.</p>
-        </div>
-      </article>
-
     </section>
+    </details>
 
     <section class="did-you-know">
       <h2>알고 있나요?</h2>
